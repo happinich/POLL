@@ -1,77 +1,67 @@
-# POLL1 - 웹사이트 방문자 피드백 설문 시스템
+# 📊 POLL - Website Visitor Survey & Insight Dashboard
 
-POLL1은 웹사이트 방문자의 유입 경로, 만족도, 개선 사항 등을 수집하고 시각화된 대시보드를 통해 분석할 수 있는 PHP 기반 설문 조사 도구입니다.
+웹사이트 방문자의 피드백을 수집하고, 실시간 통계 데이터를 시각화하여 제공하는 PHP 기반 설문조사 시스템입니다.
 
 ## 🚀 주요 기능
 
-- **방문자 설문**: 직관적인 UI를 통한 피드백 수집 (NPS 점수, 유입 경로, 개선 요청 등)
-- **관리자 대시보드**:
-    - **실시간 통계**: 누적 응답 수, 평균 NPS, 오늘의 피드백 확인
-    - **데이터 시각화**: Chart.js를 사용한 유입 경로, NPS 분포, 일별 트렌드 그래프 제공
-    - **피드백 피드**: 최신 응답 상세 내용 실시간 확인
-- **보안**: 
-    - PDO 기반 Prepared Statements를 사용하여 SQL 인젝션 방어
-    - 관리자 페이지 비밀번호 보호
-    - 민감한 설정 정보(DB 비밀번호 등)의 Git 추적 제외 관리
+- **Premium Survey UI**: Glassmorphism 디자인이 적용된 현대적인 설문조사 폼.
+- **Insight Dashboard**: Chart.js를 활용한 4종의 다이나믹 그래프(유입 경로, 첫인상, 탐색 용이성, NPS).
+- **Security First**: 
+  - PDO Prepared Statements를 통한 SQL Injection 방지.
+  - `htmlspecialchars()`를 통한 XSS 공격 방어.
+  - 민감 정보(DB 접속 정보, 관리자 비밀번호)의 설정 파일 분리 및 Git 추적 제외.
+- **Responsive Design**: 모바일 및 데스크톱 기기에 최적화된 레이아웃.
 
 ## 🛠 기술 스택
 
-- **Backend**: PHP 7.4+ (PDO Extension)
-- **Database**: MySQL / MariaDB
-- **Frontend**: Vanilla HTML5, CSS3, JavaScript
-- **Visualization**: Chart.js v4
+- **Backend**: PHP 8.x
+- **Database**: MySQL (MariaDB)
+- **Frontend**: Vanilla JS, Chart.js, Google Fonts (Outfit, Noto Sans KR)
+- **Styling**: Vanilla CSS (Modern CSS properties, Glassmorphism)
 
-## ⚙️ 설치 및 설정 (Developer Setup)
+## 📂 프로젝트 구조
 
-### 1. 요구 사항
-- PHP 7.4 이상
-- MySQL 5.7 이상
-- Web Server (Apache/Nginx)
+```text
+.
+├── admin.php           # 관리자 로그인 및 통계 대시보드
+├── index.php           # 방문자용 설문조사 메인 폼
+├── submit.php          # 설문 제출 처리 및 결과 안내
+├── style.css           # 전체 서비스 공통 스타일 (Glassmorphism)
+├── config.php          # (Git 제외) 실제 DB 및 비밀번호 설정
+├── config.php.sample   # 배포용 설정 샘플 파일
+├── init_db.sql         # 데이터베이스 테이블 생성 스크립트
+├── sample_data.sql     # 테스트용 샘플 데이터 (50건)
+└── .gitignore          # 보안을 위한 설정 파일 제외 목록
+```
 
-### 2. 데이터베이스 설정
-제공된 SQL 파일을 사용하여 데이터베이스와 테이블을 생성하고 초기 데이터를 구성합니다.
+## ⚙️ 설치 및 설정 방법 (Self-Hosting)
 
+### 1. 데이터베이스 초기화
+MySQL/MariaDB에 접속하여 서버를 구성합니다. 기본 DB 이름은 `POLL`입니다.
 ```bash
-# 1. 데이터베이스 및 테이블 생성
-mysql -u [사용자] -p < setup.sql
-
-# 2. 샘플 데이터 입력 (선택 사항)
-mysql -u [사용자] -p POLL1 < sample_data.sql
+mysql -u root -p < init_db.sql
+```
+(선택 사항) 샘플 데이터를 입력하려면 다음을 실행하세요.
+```bash
+mysql -u root -p < sample_data.sql
 ```
 
-### 3. 환경 파일 설정
-보안을 위해 실제 접속 정보는 `db.php`에 저장하며, 이 파일은 Git에 포함되지 않습니다.
-
-1. `db.sample.php` 파일을 복사하여 `db.php`를 생성합니다.
-2. `db.php` 파일을 열어 서버 환경에 맞는 DB 접속 정보와 관리자 비밀번호를 수정합니다.
-
-```php
-// db.php 수정 예시
-$host = 'localhost';
-$db   = 'POLL1';
-$user = 'your_id';
-$pass = 'your_password';
-
-// 관리자 페이지 접속 비밀번호
-$admin_pass = 'your_admin_secret';
+### 2. 설정 파일 생성
+보안을 위해 실제 설정 파일은 직접 생성해야 합니다.
+```bash
+cp config.php.sample config.php
 ```
+이후 `config.php` 파일을 열어 다음 정보를 수정하세요:
+- DB 호스트, 이름, 사용자, 비밀번호
+- `$admin_passwords` 배열 (관리자 페이지 접근용 비밀번호)
 
-## 📁 파일 구조
+### 3. 웹 서버 설정
+PHP 8.x 이상이 설치된 Apache 또는 Nginx 서버의 `DOCUMENT_ROOT`에 파일을 업로드합니다.
 
-- `index.php`: 방문자용 설문 조사 메인 페이지
-- `submit.php`: 설문 응답 처리 및 DB 저장 로직
-- `admin.php`: 관리자용 통계 분석 대시보드
-- `db.php`: 데이터베이스 연결 및 공통 설정 (Git 제외)
-- `db.sample.php`: 데이터베이스 설정 템플릿
-- `style.css`: 전체 앱 디자인 스타일시트
-- `setup.sql`: DB 스키마 생성 스크립트
-- `sample_data.sql`: 테스트용 샘플 데이터 스크립트
+## 🔐 보안 메모
+본 프로젝트는 GitHub 배포 시 민감 정보 유출을 방지하도록 설계되었습니다.
+- `config.php`, `AWS.txt`, `*.pem` 파일 등은 `.gitignore`에 의해 보호됩니다.
+- 새로운 비밀번호나 API 키를 추가할 경우 반드시 `config.php` 내에 정의하시기 바랍니다.
 
-## 🔒 보안 가이드
-
-- **설정 파일 관리**: `db.php`와 `.pem` 키 파일 등 민감한 정보는 절대 GitHub 공유 레포지토리에 올리지 마세요. (현재 `.gitignore`에 포함됨)
-- **비밀번호 관리**: 운영 환경 배포 시 `db.php` 내의 `$admin_pass`를 반드시 강력한 비밀번호로 변경하십시오.
-- **배포**: GitHub 배포 전 `AWS.txt` 등 서버 접속 정보가 포함된 파일이 삭제되거나 제외되었는지 확인하십시오.
-
----
-Developed by Antigravity for POLL1 Project.
+## 📄 라이선스
+이 프로젝트는 교육 및 개인 용도로 자유롭게 수정 및 배포가 가능합니다.
