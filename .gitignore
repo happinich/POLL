@@ -1,0 +1,12 @@
+# Sensitive information
+AWS.txt
+*.pem
+*.key
+config.php
+
+# MacOS system files
+.DS_Store
+
+# PHP specific
+composer.lock
+vendor/
