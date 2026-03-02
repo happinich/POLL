@@ -2,9 +2,6 @@
 session_start();
 require_once 'config.php';
 
-// Simple authentication
-$admin_passwords = ['cZaRY5Y4FB/k', '2026'];
-
 if (isset($_POST['password'])) {
     if (in_array($_POST['password'], $admin_passwords)) {
         $_SESSION['admin_logged_in'] = true;
